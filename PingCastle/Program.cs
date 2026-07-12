@@ -30,6 +30,7 @@ using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Threading;
+using System.Windows.Forms;
 
 namespace PingCastle
 {
@@ -99,8 +100,40 @@ namespace PingCastle
                 AppDomain.CurrentDomain.UnhandledException += new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
                 AppDomain.CurrentDomain.AssemblyResolve += new ResolveEventHandler(CurrentDomain_AssemblyResolve);
 
-                // Register the ConsoleInterface type as the UI menu.
-                // If we ever use DI, this would just be a registration of ConsoleInterface against IUserInterface
+                bool guiMode = false;
+                for (int i = 0; i < args.Length; i++)
+                {
+                    if (args[i].Equals("--gui", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        guiMode = true;
+                        break;
+                    }
+                }
+
+                if (guiMode)
+                {
+                    Application.EnableVisualStyles();
+                    Application.SetCompatibleTextRenderingDefault(false);
+                    Application.SetHighDpiMode(HighDpiMode.SystemAware);
+
+                    var configBuilder = new ConfigurationBuilder()
+                        .SetBasePath(AppContext.BaseDirectory)
+                        .AddJsonFile("appsettings.console.json", optional: true, reloadOnChange: false);
+                    var configuration = configBuilder.Build();
+                    var services = new ServiceCollection();
+                    PingCastleFactoryRegistry.RegisterAssembly(typeof(Program).Assembly);
+                    PingCastleFactoryRegistry.RegisterAssembly(typeof(IScanner).Assembly);
+                    services.AddPingCastleConfiguration(configuration);
+                    var sp = services.BuildServiceProvider();
+                    ServiceProviderAccessor.Initialize(sp);
+
+                    using (var form = sp.GetRequiredService<PingCastle.Forms.MainForm>())
+                    {
+                        Application.Run(form);
+                    }
+                    return;
+                }
+
                 UserInterfaceFactory.RegisterUserInterfaceType<ConsoleInterface>();
 
                 InitializeServiceProvider();
@@ -466,6 +499,9 @@ namespace PingCastle
                 {
                     switch (args[i])
                     {
+                        case "--gui":
+                            // handled in Main before this point
+                            break;
                         case "--azuread":
                         case "--entraid":
                             requestedActions.Add(PossibleTasks.CloudHealthCheck);
@@ -1328,6 +1364,7 @@ namespace PingCastle
         {
             Console.WriteLine("switch:");
             Console.WriteLine("  --help              : io this message");
+            Console.WriteLine("  --gui               : launch WinForms GUI");
             Console.WriteLine("  --interactive       : force the interactive mode");
             Console.WriteLine("  --log               : generate a log file");
             Console.WriteLine("  --log-console       : add log to the console");

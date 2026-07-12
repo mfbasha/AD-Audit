@@ -70,6 +70,10 @@ namespace PingCastle
         public bool AnalyzeReachableDomains;
         public string botPipe;
 
+        public List<string> IdentityAuditReports = new List<string>();
+        public string IdentityAuditOutputDir;
+        public int IdentityAuditDaysThreshold = 30;
+
         private readonly IUserInterface _ui = UserInterfaceFactory.GetUserInterface();
 
         public RuntimeSettings(ITokenFactory tokenFactory)

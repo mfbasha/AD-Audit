@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PingCastle Documentation — beltoneam.local</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --border: #30363d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-link: #58a6ff;
+            --accent-blue: #1f6feb;
+            --accent-green: #3fb950;
+            --accent-red: #f85149;
+            --accent-orange: #d29922;
+            --accent-purple: #a371f7;
+            --accent-cyan: #39d353;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+        nav {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        nav .logo {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+        nav .logo h2 { color: var(--accent-blue); font-size: 18px; }
+        nav .logo p { color: var(--text-secondary); font-size: 12px; margin-top: 4px; }
+        nav a {
+            display: block;
+            padding: 8px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.15s;
+        }
+        nav a:hover, nav a.active {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-left: 3px solid var(--accent-blue);
+        }
+        nav .section-header {
+            padding: 12px 20px 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        main {
+            margin-left: 280px;
+            padding: 40px 60px;
+            max-width: 1200px;
+            flex: 1;
+        }
+        h1 { font-size: 32px; margin-bottom: 8px; color: var(--text-primary); }
+        h2 { font-size: 24px; margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); }
+        h3 { font-size: 18px; margin: 24px 0 12px; color: var(--text-primary); }
+        h4 { font-size: 15px; margin: 16px 0 8px; color: var(--text-secondary); }
+        p { margin: 8px 0; line-height: 1.6; color: var(--text-secondary); }
+        .subtitle { color: var(--text-secondary); font-size: 16px; margin-bottom: 24px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        th {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        td { color: var(--text-secondary); }
+        tr:hover td { background: var(--bg-tertiary); }
+        code {
+            background: var(--bg-tertiary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            color: var(--accent-cyan);
+        }
+        pre {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-critical { background: rgba(248,81,73,0.2); color: var(--accent-red); }
+        .badge-high { background: rgba(210,153,34,0.2); color: var(--accent-orange); }
+        .badge-medium { background: rgba(31,111,235,0.2); color: var(--accent-blue); }
+        .badge-low { background: rgba(63,185,80,0.2); color: var(--accent-green); }
+        .badge-info { background: rgba(139,148,158,0.2); color: var(--text-secondary); }
+        .mermaid { background: var(--bg-secondary); border-radius: 8px; padding: 20px; margin: 16px 0; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0; }
+        .grid .card { margin: 0; }
+        @media (max-width: 768px) {
+            nav { display: none; }
+            main { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <h2>PingCastle</h2>
+            <p>beltoneam.local Documentation</p>
+        </div>
+        <div class="section-header">Getting Started</div>
+        <a href="#overview">Overview</a>
+        <a href="#upgrade-summary">Upgrade Summary</a>
+        <a href="#solution-structure">Solution Structure</a>
+        <div class="section-header">Configuration</div>
+        <a href="#gui-parameters">GUI Parameters</a>
+        <a href="#identity-audit">Identity Audit (20 Reports)</a>
+        <div class="section-header">Security</div>
+        <a href="#siem-detection">SIEM Detection Rules</a>
+        <a href="#attack-detections">Attack-Specific Detections</a>
+        <div class="section-header">Development</div>
+        <a href="#developer-handover">Developer Handover</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+
+    <main>
+        <!-- SECTION: Overview -->
+        <section id="overview">
+            <h1>PingCastle Documentation</h1>
+            <p class="subtitle">Active Directory Security Assessment for beltoneam.local</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>Domain</h4>
+                    <p><code>beltoneam.local</code></p>
+                </div>
+                <div class="card">
+                    <h4>Primary DC</h4>
+                    <p><code>EGHQPHDC01.beltoneam.local</code></p>
+                </div>
+                <div class="card">
+                    <h4>Framework</h4>
+                    <p><code>.NET 10 SDK</code></p>
+                </div>
+                <div class="card">
+                    <h4>Security Rules</h4>
+                    <p>188 rules across 4 categories</p>
+                </div>
+            </div>
+
+            <p>PingCastle is an Active Directory security assessment tool by Netwrix. It evaluates AD security posture through health checks, scanners, and exports, producing HTML/XML/JSON reports.</p>
+
+            <h3>Build</h3>
+            <pre><code>dotnet build PingCastle.sln -c Debug</code></pre>
+        </section>
+
+        <!-- SECTION: Upgrade Summary -->
+        <section id="upgrade-summary">
+            <h2>Upgrade Summary</h2>
+            <div class="card">
+                <table>
+                    <tr><th>Component</th><th>Before</th><th>After</th></tr>
+                    <tr><td>Target Framework</td><td>net8.0-windows</td><td>net10.0-windows</td></tr>
+                    <tr><td>SDK</td><td>.NET 8</td><td>.NET 10</td></tr>
+                    <tr><td>DI Container</td><td>Manual registration</td><td>Microsoft.Extensions.DependencyInjection</td></tr>
+                    <tr><td>Configuration</td><td>Static properties</td><td>IOptions&lt;T&gt; pattern</td></tr>
+                    <tr><td>Factory Pattern</td><td>Reflection-based</td><td>PingCastleFactoryRegistry + Assembly scanning</td></tr>
+                    <tr><td>Scanner/Export Discovery</td><td>Hardcoded</td><td>Interface-based auto-discovery</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION: Solution Structure -->
+        <section id="solution-structure">
+            <h2>Solution Structure</h2>
+            <div class="mermaid">
+graph TD
+    A[PingCastle.sln] --> B[PingCastle]
+    A --> C[PingCastleCommon]
+    A --> D[PingCastleAutoUpdater]
+    B --> C
+    B --> E[Program.cs]
+    E --> F[Tasks.cs]
+    F --> G[HealthcheckAnalyzer]
+    F --> H[Scanners]
+    F --> I[Exports]
+    F --> J[Reports]
+    C --> K[RuntimeSettings]
+    C --> L[PingCastleFactory]
+    C --> M[Rules/RuleSet]
+    C --> N[ADWS/ADConnection]
+    L --> O[PingCastleFactoryRegistry]
+    O --> P[IScanner]
+    O --> Q[IExport]
+            </div>
+
+            <h3>Key Files</h3>
+            <table>
+                <tr><th>File</th><th>Purpose</th></tr>
+                <tr><td><code>Program.cs:93</code></td><td>Entry point, DI setup, CLI parsing</td></tr>
+                <tr><td><code>Tasks.cs:43</code></td><td>Central task orchestrator</td></tr>
+                <tr><td><code>RuntimeSettings.cs:21</code></td><td>All CLI parameter storage</td></tr>
+                <tr><td><code>PingCastleFactory.cs:21</code></td><td>Scanner/export discovery and instantiation</td></tr>
+                <tr><td><code>HealthcheckAnalyzer.cs:47</code></td><td>Core AD analysis engine (6700+ lines)</td></tr>
+                <tr><td><code>ConfigurationExtensions.cs</code></td><td>DI service registration</td></tr>
+            </table>
+        </section>
+
+        <!-- SECTION: GUI Parameters -->
+        <section id="gui-parameters">
+            <h2>GUI Parameters — beltoneam.local</h2>
+
+            <h3>Tab 1: Connection</h3>
+            <table>
+                <tr><th>Parameter</th><th>Value</th><th>Notes</th></tr>
+                <tr><td>Server</td><td><code>EGHQPHDC01.beltoneam.local</code></td><td>Primary DC</td></tr>
+                <tr><td>Port</td><td><code>0</code> (default)</td><td>Use 636 for LDAPS</td></tr>
+            </table>
+
+            <h3>Tab 2: Authentication</h3>
+            <table>
+                <tr><th>Parameter</th><th>Value</th></tr>
+                <tr><td>User</td><td><code>beltoneam\mostafa.basha</code></td></tr>
+                <tr><td>Domain</td><td><code>beltoneam</code></td></tr>
+                <tr><td>Password</td><td><em>(prompted at runtime)</em></td></tr>
+            </table>
+
+            <h3>Tab 3: Task</h3>
+            <table>
+                <tr><th>Task</th><th>CLI Flag</th></tr>
+                <tr><td>healthcheck</td><td><code>--healthcheck</code></td></tr>
+                <tr><td>entraid</td><td><code>--entraid</code></td></tr>
+                <tr><td>conso</td><td><code>--hc-conso</code></td></tr>
+                <tr><td>carto</td><td><code>--carto</code></td></tr>
+                <tr><td>scanner</td><td><code>--scanner &lt;name&gt;</code></td></tr>
+                <tr><td>export</td><td><code>--export &lt;name&gt;</code></td></tr>
+            </table>
+
+            <h3>Tab 4: Healthcheck Options</h3>
+            <table>
+                <tr><th>Parameter</th><th>CLI Flag</th><th>Default</th><th>Recommended</th></tr>
+                <tr><td>Privileged Mode</td><td><code>--privileged</code></td><td>Off</td><td>On</td></tr>
+                <tr><td>Date in Filename</td><td><code>--datefile</code></td><td>Off</td><td>On</td></tr>
+                <tr><td>Encrypt Report</td><td><code>--encrypt</code></td><td>Off</td><td>On</td></tr>
+                <tr><td>JSON Export</td><td><code>--json</code></td><td>Off</td><td>On</td></tr>
+                <tr><td>No Enum Limit</td><td><code>--no-enum-limit</code></td><td>Off</td><td>On</td></tr>
+                <tr><td>Reachable Domains</td><td><code>--reachable</code></td><td>Off</td><td>On</td></tr>
+                <tr><td>Max Depth</td><td><code>--max-depth 30</code></td><td>30</td><td>30</td></tr>
+                <tr><td>Max Nodes</td><td><code>--max-nodes 1000</code></td><td>1000</td><td>1000</td></tr>
+            </table>
+
+            <h3>Tab 5: Output</h3>
+            <table>
+                <tr><th>Parameter</th><th>CLI Flag</th></tr>
+                <tr><td>Send XML To</td><td><code>--sendXmlTo &lt;email&gt;</code></td></tr>
+                <tr><td>Send HTML To</td><td><code>--sendHtmlTo &lt;email&gt;</code></td></tr>
+                <tr><td>Send All To</td><td><code>--sendAllTo &lt;email&gt;</code></td></tr>
+                <tr><td>SMTP Login</td><td><code>--smtplogin &lt;login&gt;</code></td></tr>
+                <tr><td>SMTP Password</td><td><code>--smtppass &lt;pass&gt;</code></td></tr>
+                <tr><td>SMTP TLS</td><td><code>--smtptls</code></td></tr>
+                <tr><td>Log File</td><td><code>--log</code></td></tr>
+            </table>
+
+            <h3>Tab 6: Advanced</h3>
+            <table>
+                <tr><th>Parameter</th><th>CLI Flag</th><th>Values</th></tr>
+                <tr><td>Protocol</td><td><code>--protocol</code></td><td>ADWSThenLDAP, ADWSOnly, LDAPOnly, LDAPThenADWS</td></tr>
+                <tr><td>Scanning Mode</td><td><code>--scmode-*</code></td><td>all, single, workstation, server, dc, file</td></tr>
+                <tr><td>NS Limit</td><td><code>--nslimit &lt;N&gt;</code></td><td>Integer</td></tr>
+                <tr><td>Foreign Domain</td><td><code>--foreigndomain</code></td><td>Domain name/SID</td></tr>
+                <tr><td>Services</td><td><code>--services &lt;list&gt;</code></td><td>Comma-separated</td></tr>
+                <tr><td>Page Size</td><td><code>--pagesize 500</code></td><td>Integer</td></tr>
+                <tr><td>Quota</td><td><code>--quota &lt;N&gt;</code></td><td>Records per second</td></tr>
+            </table>
+        </section>
+
+        <!-- SECTION: Identity Audit -->
+        <section id="identity-audit">
+            <h2>Identity Audit — 20 Reports</h2>
+
+            <h3>User Reports (13)</h3>
+            <table>
+                <tr><th>#</th><th>Report</th><th>Severity</th><th>UAC Flag</th></tr>
+                <tr><td>1</td><td>Password Never Expires</td><td><span class="badge badge-medium">Medium</span></td><td><code>0x10000</code></td></tr>
+                <tr><td>2</td><td>Service Accounts Interactive Logon</td><td><span class="badge badge-high">High</span></td><td>—</td></tr>
+                <tr><td>3</td><td>Admin Password Never Expires</td><td><span class="badge badge-critical">Critical</span></td><td><code>0x10000</code></td></tr>
+                <tr><td>4</td><td>Admin Inactive</td><td><span class="badge badge-high">High</span></td><td>—</td></tr>
+                <tr><td>5</td><td>Users Inactive</td><td><span class="badge badge-low">Low</span></td><td>—</td></tr>
+                <tr><td>6</td><td>Orphan Users</td><td><span class="badge badge-medium">Medium</span></td><td>—</td></tr>
+                <tr><td>7</td><td>Orphan Admins</td><td><span class="badge badge-high">High</span></td><td>—</td></tr>
+                <tr><td>8</td><td>Disabled Users</td><td><span class="badge badge-info">Info</span></td><td><code>0x0002</code></td></tr>
+                <tr><td>9</td><td>Locked Users</td><td><span class="badge badge-medium">Medium</span></td><td><code>0x800000</code></td></tr>
+                <tr><td>10</td><td>Password Not Required</td><td><span class="badge badge-critical">Critical</span></td><td><code>0x0020</code></td></tr>
+                <tr><td>11</td><td>Reversible Encryption</td><td><span class="badge badge-high">High</span></td><td><code>0x0080</code></td></tr>
+                <tr><td>12</td><td>SID History</td><td><span class="badge badge-high">High</span></td><td>—</td></tr>
+                <tr><td>13</td><td>No Kerberos Pre-Auth</td><td><span class="badge badge-critical">Critical</span></td><td><code>0x400000</code></td></tr>
+            </table>
+
+            <h3>Computer Reports (7)</h3>
+            <table>
+                <tr><th>#</th><th>Report</th><th>Severity</th></tr>
+                <tr><td>14</td><td>Computers Inactive</td><td><span class="badge badge-low">Low</span></td></tr>
+                <tr><td>15</td><td>Disabled Computers</td><td><span class="badge badge-info">Info</span></td></tr>
+                <tr><td>16</td><td>Stale Computers 180d</td><td><span class="badge badge-medium">Medium</span></td></tr>
+                <tr><td>17</td><td>Servers</td><td><span class="badge badge-info">Info</span></td></tr>
+                <tr><td>18</td><td>Workstations</td><td><span class="badge badge-info">Info</span></td></tr>
+                <tr><td>19</td><td>No LAPS</td><td><span class="badge badge-high">High</span></td></tr>
+                <tr><td>20</td><td>Clusters</td><td><span class="badge badge-info">Info</span></td></tr>
+            </table>
+        </section>
+
+        <!-- SECTION: SIEM Detection Rules -->
+        <section id="siem-detection">
+            <h2>SIEM Detection Rules</h2>
+
+            <h3>Event ID Quick Reference</h3>
+            <table>
+                <tr><th>Event ID</th><th>Name</th><th>Category</th></tr>
+                <tr><td><code>4624</code></td><td>Successful Logon</td><td>Authentication</td></tr>
+                <tr><td><code>4625</code></td><td>Failed Logon</td><td>Authentication</td></tr>
+                <tr><td><code>4662</code></td><td>AD Object Access</td><td>Object Access</td></tr>
+                <tr><td><code>4722</code></td><td>Account Enabled</td><td>Account Management</td></tr>
+                <tr><td><code>4725</code></td><td>Account Disabled</td><td>Account Management</td></tr>
+                <tr><td><code>4728</code></td><td>Member Added to Global Group</td><td>Group Membership</td></tr>
+                <tr><td><code>4732</code></td><td>Member Added to Local Group</td><td>Group Membership</td></tr>
+                <tr><td><code>4738</code></td><td>Account Changed</td><td>Account Management</td></tr>
+                <tr><td><code>4740</code></td><td>Account Locked</td><td>Account Management</td></tr>
+                <tr><td><code>4756</code></td><td>Member Added to Universal Group</td><td>Group Membership</td></tr>
+                <tr><td><code>4765</code></td><td>SID History Added</td><td>Security Policy Change</td></tr>
+                <tr><td><code>4768</code></td><td>Kerberos TGT Request</td><td>Authentication</td></tr>
+                <tr><td><code>4769</code></td><td>Kerberos Service Ticket</td><td>Authentication</td></tr>
+            </table>
+
+            <h3>Detection Priority Matrix</h3>
+            <table>
+                <tr><th>Priority</th><th>SLA</th><th>Reports</th></tr>
+                <tr><td><span class="badge badge-critical">P0 Critical</span></td><td>24 hours</td><td>Admin Password Never Expires, Password Not Required, No Kerberos Pre-Auth, SID History, DCSync, Golden Ticket, Pass-the-Hash</td></tr>
+                <tr><td><span class="badge badge-high">P1 High</span></td><td>7 days</td><td>Service Accounts Interactive Logon, Orphan Admins, Reversible Encryption, Locked Users, Kerberoasting</td></tr>
+                <tr><td><span class="badge badge-medium">P2 Medium</span></td><td>30 days</td><td>Password Never Expires, Admin Inactive, Stale Computers 180d</td></tr>
+                <tr><td><span class="badge badge-low">P3 Low</span></td><td>90 days</td><td>Users Inactive, Disabled Users/Computers, Servers, Workstations, Clusters, Orphan Users</td></tr>
+            </table>
+
+            <h3>Microsoft Sentinel KQL Queries</h3>
+
+            <h4>DCSync Detection</h4>
+            <pre><code>SecurityEvent
+| where EventID == 4662
+| where Properties has_any (
+    "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2",
+    "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2",
+    "89e95b76-444d-4c62-991a-0facbeda640c")
+| where Account !~ "MSOL_*"
+| where Account !~ "beltoneam\eghqphdc01$"
+| where Account !~ "beltoneam\eghqphdc02$"
+| project TimeGenerated, Account, TargetUserName, Properties
+| sort by TimeGenerated desc</code></pre>
+
+            <h4>Kerberoasting Detection</h4>
+            <pre><code>SecurityEvent
+| where EventID == 4769
+| where TicketEncryptionType == "0x17"  // RC4 (weak)
+| where ServiceName != "krbtgt"
+| where ServiceName !endswith "$"
+| where Computer =~ "beltoneam.local"
+| project TimeGenerated, Account, ServiceName, TicketEncryptionType, ClientAddress
+| sort by TimeGenerated desc</code></pre>
+
+            <h4>AS-REP Roasting Detection</h4>
+            <pre><code>SecurityEvent
+| where EventID == 4768
+| where tolower(ServiceName) == "krbtgt"
+| where Pre_Authentication_Type == 0
+| where Computer =~ "beltoneam.local"
+| project TimeGenerated, Account, ClientAddress, Computer
+| sort by TimeGenerated desc</code></pre>
+
+            <h4>Pass-the-Hash Detection</h4>
+            <pre><code>SecurityEvent
+| where EventID == 4624
+| where LogonType == 3
+| where AuthenticationPackageName == "NTLM"
+| where KeyLength == 0
+| where Account !~ "ANONYMOUS LOGON"
+| project TimeGenerated, Account, Computer, IpAddress, KeyLength
+| sort by TimeGenerated desc</code></pre>
+
+            <h4>Account Lockout (Password Spray)</h4>
+            <pre><code>SecurityEvent
+| where EventID == 4740
+| where Computer endswith ".beltoneam.local"
+| project TimeGenerated, TargetUserName, TargetDomainName, Computer
+| sort by TimeGenerated desc</code></pre>
+
+            <h3>CrowdStrike Falcon Queries</h3>
+            <pre><code>// Kerberoasting
+event_simpleName=KerberosTicketRequest
+| where EventCode==4769
+| where TicketEncryptionType="0x17"
+| where UserDomain="BELTONEAM"
+| table timestamp, UserName, ServiceName, ClientAddress
+
+// Account Lockout
+event_simpleName=AccountLockout
+| where UserDomain="BELTONEAM"
+| table timestamp, UserName, ComputerName, LockoutCount</code></pre>
+        </section>
+
+        <!-- SECTION: Attack-Specific Detections -->
+        <section id="attack-detections">
+            <h2>Attack-Specific Detections</h2>
+            <div class="grid">
+                <div class="card">
+                    <h4>DCSync</h4>
+                    <p><span class="badge badge-critical">P0</span> Event 4662 — Replication rights abuse</p>
+                    <p>MITRE: T1003.006</p>
+                </div>
+                <div class="card">
+                    <h4>Golden Ticket</h4>
+                    <p><span class="badge badge-critical">P0</span> Event 4769 — Forged TGT with krbtgt</p>
+                    <p>MITRE: T1558.001</p>
+                </div>
+                <div class="card">
+                    <h4>Pass-the-Hash</h4>
+                    <p><span class="badge badge-critical">P0</span> Event 4624 Type 3 — NTLM relay</p>
+                    <p>MITRE: T1550.002</p>
+                </div>
+                <div class="card">
+                    <h4>Kerberoasting</h4>
+                    <p><span class="badge badge-high">P1</span> Event 4769 — RC4 ticket requests</p>
+                    <p>MITRE: T1558.003</p>
+                </div>
+                <div class="card">
+                    <h4>AS-REP Roasting</h4>
+                    <p><span class="badge badge-critical">P0</span> Event 4768 — No pre-auth required</p>
+                    <p>MITRE: T1558.004</p>
+                </div>
+                <div class="card">
+                    <h4>Credential Dumping</h4>
+                    <p><span class="badge badge-critical">P0</span> Event 4662/4656 — LSASS access</p>
+                    <p>MITRE: T1003</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Developer Handover -->
+        <section id="developer-handover">
+            <h2>Developer Handover</h2>
+
+            <h3>Architecture Overview</h3>
+            <div class="mermaid">
+sequenceDiagram
+    participant User
+    participant Program as Program.cs
+    participant Tasks as Tasks.cs
+    participant Analyzer as HealthcheckAnalyzer
+    participant Factory as PingCastleFactory
+    participant Scanner as IScanner
+    participant Report as Reports
+
+    User->>Program: Main(args)
+    Program->>Program: InitializeServiceProvider()
+    Program->>Program: ParseCommandLine(args)
+    Program->>Tasks: AnalysisTask()
+    Tasks->>Analyzer: PerformAnalyze()
+    Analyzer-->>Tasks: HealthcheckData
+    Tasks->>Report: GenerateReportFile()
+    Report-->>Tasks: HTML/XML/JSON
+    Tasks->>Tasks: CompleteTasks()
+    Tasks-->>Program: true
+            </div>
+
+            <h3>Factory Pattern</h3>
+            <pre><code>PingCastleFactoryRegistry
+  .RegisterAssembly(typeof(Program).Assembly)      // PingCastle.exe
+  .RegisterAssembly(typeof(IScanner).Assembly)     // PingCastleCommon
+
+PingCastleFactory
+  .GetAllScanners()   → Dictionary&lt;string, Type&gt;
+  .GetAllExport()     → Dictionary&lt;string, Type&gt;
+  .LoadScanner(Type)  → IScanner (DI → Constructor → Property injection)
+  .LoadExport(Type)   → IExport (Activator.CreateInstance)</code></pre>
+
+            <h3>Static Configurable Settings</h3>
+            <table>
+                <tr><th>Class</th><th>Property</th><th>CLI Flag</th><th>Default</th></tr>
+                <tr><td>ScannerBase</td><td>ScanningMode</td><td><code>--scmode-*</code></td><td>0</td></tr>
+                <tr><td>LDAPConnection</td><td>PageSize</td><td><code>--pagesize</code></td><td>500</td></tr>
+                <tr><td>ADConnection</td><td>RecordPerSeconds</td><td><code>--quota</code></td><td>MaxValue</td></tr>
+                <tr><td>ReportGenerator</td><td>MaxDepth</td><td><code>--max-depth</code></td><td>30</td></tr>
+                <tr><td>ReportGenerator</td><td>MaxNodes</td><td><code>--max-nodes</code></td><td>1000</td></tr>
+                <tr><td>ReportBase</td><td>NoCspHeader</td><td><code>--no-csp-header</code></td><td>false</td></tr>
+                <tr><td>HealthcheckAnalyzer</td><td>SkipNullSession</td><td><code>--skip-null-session</code></td><td>false</td></tr>
+                <tr><td>HealthcheckAnalyzer</td><td>SkipRPC</td><td><code>--skip-dc-rpc</code></td><td>false</td></tr>
+                <tr><td>ReportHealthCheckSingle</td><td>MaxNumberUsersInHtmlReport</td><td><code>--no-enum-limit</code></td><td>100</td></tr>
+                <tr><td>NullSessionScanner</td><td>NullSessionEnumerationLimit</td><td><code>--nslimit</code></td><td>MaxValue</td></tr>
+                <tr><td>ForeignUsersScanner</td><td>EnumInboundSid</td><td><code>--foreigndomain</code></td><td>null</td></tr>
+            </table>
+        </section>
+
+        <!-- SECTION: Troubleshooting -->
+        <section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+
+            <h3>Common Issues</h3>
+            <table>
+                <tr><th>Issue</th><th>Cause</th><th>Solution</th></tr>
+                <tr><td>Access Denied on LDAP</td><td>Insufficient privileges</td><td>Use Domain Admin or Account Operator account</td></tr>
+                <tr><td>Null Session fails</td><td>Null sessions disabled on DC</td><td>Add <code>--skip-null-session</code> flag</td></tr>
+                <tr><td>Report truncated at 100 items</td><td>Default enum limit</td><td>Add <code>--no-enum-limit</code> flag</td></tr>
+                <tr><td>Graph depth exceeded</td><td>Complex trust relationships</td><td>Increase <code>--max-depth 50</code></td></tr>
+                <tr><td>LDAP timeout</td><td>Large domain, slow network</td><td>Increase <code>--pagesize 1000</code> or <code>--quota 100</code></td></tr>
+                <tr><td>CSP header blocking report</td><td>Browser security policy</td><td>Add <code>--no-csp-header</code></td></tr>
+                <tr><td>License expired</td><td>License end date passed</td><td>Renew at <a href="https://www.netwrix.com/renew_maintenance.html" style="color:var(--text-link)">netwrix.com</a></td></tr>
+            </table>
+
+            <h3>Quick Commands</h3>
+            <pre><code># Test connection
+PingCastle.exe --healthcheck --server EGHQPHDC01.beltoneam.local --user beltoneam\mostafa.basha
+
+# Full audit with logging
+PingCastle.exe --healthcheck --server beltoneam.local --user beltoneam\mostafa.basha --privileged --datefile --encrypt --json --reachable --log
+
+# Export all users
+PingCastle.exe --export users --server beltoneam.local --user beltoneam\mostafa.basha --level Full
+
+# Generate rule list
+PingCastle.exe --export-rules</code></pre>
+        </section>
+
+        <p style="margin-top:40px;padding-top:20px;border-top:1px solid var(--border);color:var(--text-secondary);font-size:12px;">
+            Generated for beltoneam.local | PingCastle by Netwrix | Documentation last updated: July 2026
+        </p>
+    </main>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    </script>
+</body>
+</html>
